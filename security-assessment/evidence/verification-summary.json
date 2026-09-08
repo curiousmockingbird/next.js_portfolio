@@ -1,0 +1,73 @@
+{
+  "baselineCommit": "3a02ad11655b7ec5b05dfab073906ab0948fdac3",
+  "runtime": {
+    "node": "24.19.0",
+    "next": "16.2.11",
+    "zod": "3.24.1",
+    "nodemailer": "9.0.1",
+    "jest": "29.7.0"
+  },
+  "testedFiles": {
+    "src/app/api/contact/route.ts": {
+      "gitBlob": "d4f8a964ca23402f4d111a01a97d898d595c684b",
+      "sha256": "54ff843f6acd3d46caf998174bf4a908e8b9131da48eafababbd16b8900ac6ce"
+    },
+    "src/lib/contact-input.ts": {
+      "gitBlob": "2e7ff9dac7b464a4acec6345ec64719bdb100f1e",
+      "sha256": "47e795b3bd69b3ae9d120f628a642aed1727f3c6ee2bc433d0880072247cfe71"
+    },
+    "src/app/api/contact/route.test.ts": {
+      "gitBlob": "617019fd57dcc14e3f54647c802f11d567364d48",
+      "sha256": "d6d0dd45090d3150ef57a08e516a7c18f0074786beb57907add752648b404c9f"
+    },
+    "package-lock.json": {
+      "gitBlob": "e73ae373741508d85fcd3b7e3acccd8c8c670d75",
+      "sha256": "897a4570146582ec95db026547a3e7f2f4b319e908129be5cadb4ef6dcbb9fa6"
+    }
+  },
+  "checks": {
+    "baselineContact": {
+      "success": false,
+      "numPassedTests": 5,
+      "numFailedTests": 28,
+      "numTotalTests": 33,
+      "numPassedTestSuites": 0,
+      "numFailedTestSuites": 1
+    },
+    "candidateContact": {
+      "success": true,
+      "numPassedTests": 33,
+      "numFailedTests": 0,
+      "numTotalTests": 33,
+      "numPassedTestSuites": 1,
+      "numFailedTestSuites": 0
+    },
+    "fullSuite": {
+      "success": true,
+      "numPassedTests": 35,
+      "numFailedTests": 0,
+      "numTotalTests": 35,
+      "numPassedTestSuites": 3,
+      "numFailedTestSuites": 0
+    },
+    "typeScript": {
+      "command": "./node_modules/.bin/tsc --noEmit --incremental false",
+      "exitCode": 0
+    },
+    "changedFileLint": {
+      "command": "./node_modules/.bin/eslint src/app/api/contact/route.ts src/app/api/contact/route.test.ts src/lib/contact-input.ts",
+      "exitCode": 0
+    },
+    "developmentHttp": {
+      "passed": 3,
+      "total": 3,
+      "evidence": "contact-http-after.json"
+    }
+  },
+  "limits": [
+    "Tests were run in an isolated development workspace, not the owner laptop or production.",
+    "The stream transport constructs messages but does not prove SMTP acceptance or delivery.",
+    "Synthetic email failures exercise the error path; they are not observed provider failures.",
+    "New policy assertions are not additional vulnerability findings."
+  ]
+}
