@@ -1,0 +1,243 @@
+{
+  "capturedAt": "2026-09-08T00:35:13.419Z",
+  "node": "v24.19.0",
+  "environment": "Jest route-handler tests with real Nodemailer stream transport; no HTTP server or SMTP delivery",
+  "tests": [
+    {
+      "test": "original combined malformed fields",
+      "status": 500,
+      "response": "The \"chunk\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type boolean (true)",
+      "transportCreations": 1,
+      "mailCalls": 1
+    },
+    {
+      "test": "boolean message",
+      "status": 500,
+      "response": "The \"chunk\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type boolean (true)",
+      "transportCreations": 1,
+      "mailCalls": 1
+    },
+    {
+      "test": "numeric name",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "invalid email format",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "missing message",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "missing name",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "missing email",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "empty message",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "whitespace-only message",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "whitespace-only name",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "null message",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "object message",
+      "status": 500,
+      "response": "The \"chunk\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Object",
+      "transportCreations": 1,
+      "mailCalls": 1
+    },
+    {
+      "test": "array message",
+      "status": 500,
+      "response": "The \"chunk\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received an instance of Array",
+      "transportCreations": 1,
+      "mailCalls": 1
+    },
+    {
+      "test": "null request body",
+      "status": 500,
+      "response": "Cannot destructure property 'name' of '(intermediate value)' as it is null.",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "array request body",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "unknown field",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "101-character name",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "5001-character message",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "255-character email",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "newline in name",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "valid submission",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "maximum field lengths",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "minimum content and Unicode name",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "trimmed input",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "malformed JSON",
+      "status": 500,
+      "response": "Unexpected end of JSON input",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "empty body",
+      "status": 500,
+      "response": "Unexpected end of JSON input",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "unsupported media type",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "JSON charset parameter",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "32 KiB body",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "oversized stream (absent Content-Length)",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "oversized stream (false Content-Length)",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "email failure on call 1",
+      "status": 500,
+      "response": "Synthetic SMTP failure: private-test-host, diagnostic-marker",
+      "transportCreations": 1,
+      "mailCalls": 1
+    },
+    {
+      "test": "email failure on call 2",
+      "status": 500,
+      "response": "Synthetic SMTP failure: private-test-host, diagnostic-marker",
+      "transportCreations": 1,
+      "mailCalls": 2
+    }
+  ],
+  "testSuiteBlob": "617019fd57dcc14e3f54647c802f11d567364d48",
+  "source": {
+    "baselineCommit": "3a02ad11655b7ec5b05dfab073906ab0948fdac3",
+    "handlerBlob": "8188f477ba044e67a37c4e8b42941d345545511e"
+  }
+}

@@ -1,7 +1,7 @@
 // import { NextApiRequest, NextApiResponse } from 'next';
 import nodemailer from 'nodemailer';
-import { z } from "zod";
 import { NextResponse } from "next/server";
+import { ContactBodyError, contactSchema, readContactBody } from '@/lib/contact-input';
 
 
 export async function POST(request: Request) {
@@ -10,9 +10,13 @@ export async function POST(request: Request) {
     }
 
     try {
-        const { name, email, message } = await request.json();
+        const result = contactSchema.safeParse(await readContactBody(request));
+        if (!result.success) {
+            return NextResponse.json({ error: 'Invalid contact form data.' }, { status: 422 });
+        }
+        const { name, email, message } = result.data;
 
-        // Create a NodeMailer transporter
+        // Only validated input may reach email processing.
         const transporter = nodemailer.createTransport({
             host: process.env.SMTP_HOST,
             port: Number(process.env.SMTP_PORT),
@@ -46,9 +50,16 @@ export async function POST(request: Request) {
 
     
         return NextResponse.json({status:200});
-    } catch (error: any) {
-        if (error instanceof z.ZodError) return new Response(error.issues[0].message, { status: 422 });
-        return new Response(error.message, { status: 500 });
+    } catch (error: unknown) {
+        if (error instanceof ContactBodyError) {
+            return NextResponse.json({ error: error.message }, { status: error.status });
+        }
+        // Retain diagnostics on the server; never echo backend exceptions to clients.
+        console.error('Contact email processing failed', error);
+        return NextResponse.json(
+            { error: 'Unable to send your message. Please try again later.' },
+            { status: 500 },
+        );
     }
 }
 

@@ -1,0 +1,260 @@
+{
+  "capturedAt": "2026-09-08T00:37:34.277Z",
+  "node": "v24.19.0",
+  "environment": "Jest route-handler tests with real Nodemailer stream transport; no HTTP server or SMTP delivery",
+  "tests": [
+    {
+      "test": "original combined malformed fields",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "boolean message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "numeric name",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "invalid email format",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "missing message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "missing name",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "missing email",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "empty message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "whitespace-only message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "whitespace-only name",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "null message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "object message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "array message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "null request body",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "array request body",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "unknown field",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "101-character name",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "5001-character message",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "255-character email",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "newline in name",
+      "status": 422,
+      "response": "{\"error\":\"Invalid contact form data.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "valid submission",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "maximum field lengths",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "minimum content and Unicode name",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "trimmed input",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "malformed JSON",
+      "status": 400,
+      "response": "{\"error\":\"Invalid JSON body.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "empty body",
+      "status": 400,
+      "response": "{\"error\":\"Invalid JSON body.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "unsupported media type",
+      "status": 415,
+      "response": "{\"error\":\"Content-Type must be application/json.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "JSON charset parameter",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "32 KiB body",
+      "status": 200,
+      "response": "{\"status\":200}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    },
+    {
+      "test": "oversized stream (absent Content-Length)",
+      "status": 413,
+      "response": "{\"error\":\"Request body is too large.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "oversized stream (false Content-Length)",
+      "status": 413,
+      "response": "{\"error\":\"Request body is too large.\"}",
+      "transportCreations": 0,
+      "mailCalls": 0
+    },
+    {
+      "test": "email failure on call 1",
+      "status": 500,
+      "response": "{\"error\":\"Unable to send your message. Please try again later.\"}",
+      "transportCreations": 1,
+      "mailCalls": 1
+    },
+    {
+      "test": "email failure on call 2",
+      "status": 500,
+      "response": "{\"error\":\"Unable to send your message. Please try again later.\"}",
+      "transportCreations": 1,
+      "mailCalls": 2
+    }
+  ],
+  "testSuiteBlob": "617019fd57dcc14e3f54647c802f11d567364d48",
+  "source": {
+    "baselineCommit": "3a02ad11655b7ec5b05dfab073906ab0948fdac3",
+    "candidateFiles": {
+      "src/app/api/contact/route.ts": {
+        "gitBlob": "d4f8a964ca23402f4d111a01a97d898d595c684b",
+        "sha256": "54ff843f6acd3d46caf998174bf4a908e8b9131da48eafababbd16b8900ac6ce"
+      },
+      "src/lib/contact-input.ts": {
+        "gitBlob": "2e7ff9dac7b464a4acec6345ec64719bdb100f1e",
+        "sha256": "47e795b3bd69b3ae9d120f628a642aed1727f3c6ee2bc433d0880072247cfe71"
+      },
+      "src/app/api/contact/route.test.ts": {
+        "gitBlob": "617019fd57dcc14e3f54647c802f11d567364d48",
+        "sha256": "d6d0dd45090d3150ef57a08e516a7c18f0074786beb57907add752648b404c9f"
+      },
+      "package-lock.json": {
+        "gitBlob": "e73ae373741508d85fcd3b7e3acccd8c8c670d75",
+        "sha256": "897a4570146582ec95db026547a3e7f2f4b319e908129be5cadb4ef6dcbb9fa6"
+      }
+    }
+  }
+}
