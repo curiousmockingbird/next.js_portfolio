@@ -10,6 +10,14 @@ This repository contains my personal portfolio website. It showcases projects, a
 - Contact form that sends confirmation emails through Nodemailer
 - Optional logging middleware for visitor analytics
 
+## Application security case study
+
+I am assessing this application as part of my transition from full-stack development into application security. The first milestone addresses contact-form input validation (VA-001) and internal error disclosure (VA-002).
+
+**Status:** remediation prepared and automated checks passed; owner review, production deployment, and production verification are pending.
+
+Start with the [assessment overview](security-assessment/README.md), then inspect the [findings](security-assessment/02-findings.md), [before-and-after results](security-assessment/03-retest-results.md), and [contact security tests](src/app/api/contact/route.test.ts).
+
 
 ## Prerequisites
 
