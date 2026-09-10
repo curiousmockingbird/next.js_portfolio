@@ -33,6 +33,7 @@ import Cubuntu from "./blocks/Cubuntu";
 import ContributionsByZip3 from "./blocks/Zip3";
 import CambridgeDogs from "./blocks/Dogs";
 import C3 from "./blocks/C3";
+import SecurityAssessment from "./blocks/SecurityAssessment";
 
 // HomeButton moved to reusable component src/app/components/HomeButton.tsx
 
@@ -68,6 +69,7 @@ export default function TeamExample() {
     { label: 'Trey Savage', client: 'Personal Projects', node: <TreySavage /> },
     { label: 'Harold Designer', client: 'Personal Projects', node: <HaroldDesigner /> },
     { label: 'Cambridge Dogs', client: 'Personal Projects', node: <CambridgeDogs /> },
+    { label: 'Security Assessment', client: 'Personal Projects', node: <SecurityAssessment />, slug: 'security-assessment' },
   ];
 
   const clientOrder: Array<Project['client']> = [
