@@ -2,6 +2,11 @@
 import nodemailer from 'nodemailer';
 import { NextResponse } from "next/server";
 import { ContactBodyError, contactSchema, readContactBody } from '@/lib/contact-input';
+import {
+    CONTACT_RATE_LIMIT,
+    consumeContactSubmission,
+    getContactClientKey,
+} from '@/lib/contact-rate-limit';
 
 
 export async function POST(request: Request) {
@@ -15,6 +20,23 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: 'Invalid contact form data.' }, { status: 422 });
         }
         const { name, email, message } = result.data;
+
+        // A submission consumes quota only after it passes request validation.
+        const rateLimit = consumeContactSubmission(getContactClientKey(request));
+        if (!rateLimit.allowed) {
+            return NextResponse.json(
+                { error: 'Too many contact submissions. Please try again later.' },
+                {
+                    status: 429,
+                    headers: {
+                        'Retry-After': String(rateLimit.retryAfterSeconds),
+                        'RateLimit-Limit': String(CONTACT_RATE_LIMIT),
+                        'RateLimit-Remaining': '0',
+                        'RateLimit-Reset': String(Math.ceil(rateLimit.resetAt / 1000)),
+                    },
+                },
+            );
+        }
 
         // Only validated input may reach email processing.
         const transporter = nodemailer.createTransport({

@@ -71,12 +71,21 @@ The length limits are newly chosen application policy. They are not universal se
 
 Invalid JSON returns `400`; invalid field data returns `422`; unsupported media types return `415`; oversized bodies return `413`. All four rejection paths precede transport creation. Unexpected backend failures return a controlled `500` response and retain diagnostics server-side. The existing success response remains `200` with `{"status":200}`.
 
+## Contact rate-limit contract
+
+A client may make five accepted contact submissions within a ten-minute fixed window. A submission is accepted for rate-limit purposes after its request body passes parsing and schema validation and before email transport creation. Invalid requests do not consume the allowance. The sixth accepted submission returns `429` with `Retry-After` and rate-limit metadata, and no email transport is created. Each client receives a separate allowance, and a new window begins after ten minutes.
+
+The client key uses Vercel's `x-vercel-forwarded-for` header, with `x-forwarded-for` as a fallback for local or non-Vercel reverse proxies. A non-Vercel proxy must overwrite client-provided forwarding headers before this fallback can be trusted.
+
+The current in-memory counter coordinates requests within one application process. A shared atomic datastore or platform rate-limit control is still required to enforce one allowance across multiple serverless instances in production.
+
 ## Remaining work
 
 - Owner review and local rerun of the candidate changes.
 - Production deployment and retesting against the deployed commit.
 - Real email delivery verification using an owner-controlled test recipient.
-- Separate review of HTML email output encoding, endpoint abuse/rate limiting, and partial email delivery on retry.
+- Production-grade shared rate-limit storage and controlled deployed-environment verification.
+- Separate review of HTML email output encoding and partial email delivery on retry.
 - Continued assessment of the other routes, headers, cookies, and dependencies.
 
 ## References

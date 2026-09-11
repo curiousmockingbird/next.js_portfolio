@@ -3,6 +3,11 @@
 import { writeFileSync } from 'node:fs';
 import nodemailer from 'nodemailer';
 import { POST } from './route';
+import {
+  CONTACT_RATE_LIMIT,
+  CONTACT_RATE_LIMIT_WINDOW_MS,
+  resetContactRateLimitForTests,
+} from '@/lib/contact-rate-limit';
 
 // Exercise real Nodemailer message construction entirely in memory.
 // createTransport is replaced before the route can create an SMTP connection.
@@ -25,7 +30,11 @@ let errorLog: jest.SpyInstance;
 function request(body: unknown, headers: Record<string, string> = {}) {
   return new Request('http://localhost:3000/api/contact', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...headers },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-vercel-forwarded-for': '203.0.113.10',
+      ...headers,
+    },
     body: JSON.stringify(body),
   });
 }
@@ -42,6 +51,7 @@ async function record(label: string, response: Response) {
 }
 
 beforeEach(() => {
+  resetContactRateLimitForTests();
   const transport = realNodemailer.createTransport({
     streamTransport: true,
     buffer: true,
@@ -197,6 +207,96 @@ describe('Request parsing and bounded bodies', () => {
     expect(response.status).toBe(413);
     expect(createTransport).not.toHaveBeenCalled();
     expect(cancelled).toHaveBeenCalled();
+  });
+});
+
+describe('Contact submission rate limit', () => {
+  test('allows five accepted submissions per client within ten minutes', async () => {
+    for (let attempt = 0; attempt < CONTACT_RATE_LIMIT; attempt += 1) {
+      const response = await POST(request(validInput));
+      expect(response.status).toBe(200);
+    }
+
+    expect(createTransport).toHaveBeenCalledTimes(CONTACT_RATE_LIMIT);
+    expect(sendMail).toHaveBeenCalledTimes(CONTACT_RATE_LIMIT * 2);
+  });
+
+  test('rejects the sixth accepted submission before email processing', async () => {
+    const now = 1_800_000_000_000;
+    const nowSpy = jest.spyOn(Date, 'now').mockReturnValue(now);
+
+    try {
+      for (let attempt = 0; attempt < CONTACT_RATE_LIMIT; attempt += 1) {
+        expect((await POST(request(validInput))).status).toBe(200);
+      }
+
+      const response = await POST(request(validInput));
+      expect(response.status).toBe(429);
+      expect(await response.json()).toEqual({
+        error: 'Too many contact submissions. Please try again later.',
+      });
+      expect(response.headers.get('Retry-After')).toBe('600');
+      expect(response.headers.get('RateLimit-Limit')).toBe('5');
+      expect(response.headers.get('RateLimit-Remaining')).toBe('0');
+      expect(createTransport).toHaveBeenCalledTimes(CONTACT_RATE_LIMIT);
+      expect(sendMail).toHaveBeenCalledTimes(CONTACT_RATE_LIMIT * 2);
+    } finally {
+      nowSpy.mockRestore();
+    }
+  });
+
+  test('enforces the allowance across concurrent submissions in one process', async () => {
+    const responses = await Promise.all(
+      Array.from(
+        { length: CONTACT_RATE_LIMIT + 1 },
+        () => POST(request(validInput)),
+      ),
+    );
+
+    expect(responses.filter(({ status }) => status === 200)).toHaveLength(CONTACT_RATE_LIMIT);
+    expect(responses.filter(({ status }) => status === 429)).toHaveLength(1);
+    expect(createTransport).toHaveBeenCalledTimes(CONTACT_RATE_LIMIT);
+    expect(sendMail).toHaveBeenCalledTimes(CONTACT_RATE_LIMIT * 2);
+  });
+
+  test('allows a client to submit again after the ten-minute window', async () => {
+    const start = 1_800_000_000_000;
+    const nowSpy = jest.spyOn(Date, 'now').mockReturnValue(start);
+
+    try {
+      for (let attempt = 0; attempt < CONTACT_RATE_LIMIT; attempt += 1) {
+        await POST(request(validInput));
+      }
+      expect((await POST(request(validInput))).status).toBe(429);
+
+      nowSpy.mockReturnValue(start + CONTACT_RATE_LIMIT_WINDOW_MS);
+      expect((await POST(request(validInput))).status).toBe(200);
+      expect(sendMail).toHaveBeenCalledTimes((CONTACT_RATE_LIMIT + 1) * 2);
+    } finally {
+      nowSpy.mockRestore();
+    }
+  });
+
+  test('maintains separate allowances for different clients', async () => {
+    for (let attempt = 0; attempt < CONTACT_RATE_LIMIT; attempt += 1) {
+      await POST(request(validInput));
+    }
+
+    const otherClient = await POST(request(validInput, {
+      'x-vercel-forwarded-for': '198.51.100.25',
+    }));
+    expect(otherClient.status).toBe(200);
+  });
+
+  test('does not count invalid requests as accepted submissions', async () => {
+    for (let attempt = 0; attempt < CONTACT_RATE_LIMIT + 2; attempt += 1) {
+      expect((await POST(request({ ...validInput, email: 'invalid' }))).status).toBe(422);
+    }
+
+    for (let attempt = 0; attempt < CONTACT_RATE_LIMIT; attempt += 1) {
+      expect((await POST(request(validInput))).status).toBe(200);
+    }
+    expect((await POST(request(validInput))).status).toBe(429);
   });
 });
 
