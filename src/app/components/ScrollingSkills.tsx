@@ -23,6 +23,7 @@ const skills: Skill[] = [
   { label: 'SendGrid', src: '/sendgrid.svg' },
   { label: 'Apps Script', src: '/apps_script.svg' },
   { label: 'TanStack Query', src: '/tan_stack.png' },
+  { label: 'monday.com', src: '/monday.svg' },
 ];
 
 const SkillBadge = ({ skill }: { skill: Skill }) => {

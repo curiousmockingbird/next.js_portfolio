@@ -9,12 +9,12 @@ import { logFromApp } from './framesx-web-blocks/utils/logger';
 export default function Example({
   redirectTo,
   sectionName,
-  description,
+  // description,
   target,
 }: {
   redirectTo: string,
   sectionName: string,
-  description: string,
+  // description: string,
   target?: HTMLAttributeAnchorTarget,
 }) {
     let [isShowing, setIsShowing] = useState(true)
@@ -68,7 +68,7 @@ export default function Example({
             {sectionName}{' '}-&gt;
           </h2>
                 <span className="ml-3"><p className={`m-0 max-w-[30ch] text-sm opacity-50`}>
-            {description}
+            {/* {description} */}
           </p>
           </span>
         </div>

@@ -106,7 +106,7 @@ export default function Home() {
             <MyTransition
               redirectTo="/devProjects"
               sectionName="Projects"
-              description="Professional projects across the modern full-stack landscape"
+              // description="Professional projects across the modern full-stack landscape"
             />
           </Transition>
 
@@ -122,7 +122,7 @@ export default function Home() {
             <MyTransition
               redirectTo="/about"
               sectionName="About Me"
-              description="Full-stack developer & Application Security Analyst"
+              // description="Full-stack developer & Application Security Analyst"
             />
           </Transition>
 
@@ -137,8 +137,8 @@ export default function Home() {
             </div>
             <MyTransition
               redirectTo="https://curious-mockingbird.hashnode.dev"
-              sectionName="My blog"
-              description="Navigating the digital odyssey through my lens"
+              sectionName="My Tech Blog"
+              // description="Navigating the digital odyssey through my lens"
               target="_blank"
             />
           </Transition>

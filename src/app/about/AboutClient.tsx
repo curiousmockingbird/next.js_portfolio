@@ -104,19 +104,19 @@ const RotatingImage: React.FC = () => {
 const AboutText = () => (
   <>
     <p className="mb-4 leading-snug">
-      I’m a bilingual full-stack developer and web manager transitioning into
-      cybersecurity, with a focus on application security, network security, and
-      secure web infrastructure. My background in building and maintaining
-      websites, APIs, deployments, and digital systems gives me a practical
-      understanding of how applications are built, how systems interact, and
-      where vulnerabilities can emerge. 
+      Bilingual full-stack developer and digital systems professional with
+      experience managing websites, applications, APIs, integrations, cloud
+      deployments, and cross-functional technology workflows in mission-driven
+      environments. Skilled at translating operational needs into reliable,
+      user-friendly systems; troubleshooting technical issues; supporting data
+      integrity and access controls; and improving processes through automation
+      and integration.
     </p>
     <p className="mb-4 leading-snug">
-      I’m currently expanding my foundation
-      through ongoing cybersecurity training and certifications, developing
-      broader, vendor-neutral knowledge across threat detection and mitigation,
-      security architecture, identity and access management, incident response,
-      risk management, and security operations.
+      Brings a strong understanding of application architecture,
+      system administration, technical documentation, and end-user support,
+      complemented by ongoing cybersecurity training in network security, IAM,
+      threat detection, incident response, and risk management.
     </p>
   </>
 );

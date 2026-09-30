@@ -146,7 +146,7 @@ export default function EveryActionEvents() {
       <Button
         size="lg"
         component="a"
-        href="https://vdlf.org/#event-list"
+        href="https://vdlf.org/"
         target="_blank"
         startDecorator={<MdArrowForward size={35} />}
         onClick={() => logButtonClick("Visit (Events)")}
